@@ -1,0 +1,9 @@
+{
+  "lat": 45.96,
+  "lon": -66.64,
+  "elevation_m": 20,
+  "timezone": "America/Moncton",
+  "ntfy_topic": "pick-a-long-random-name-here",
+  "minutes_before": 5,
+  "visible_only": true
+}

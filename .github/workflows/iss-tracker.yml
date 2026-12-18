@@ -1,0 +1,31 @@
+name: ISS tracker
+
+# Runs 4 times a day. Each run queues the phone pushes for the next 6 hour
+# block, and ntfy delivers them at the right minute. If you change the cron
+# spacing, change --block-hours to match.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python iss_tracker.py schedule --block-hours 6
+        env:
+          ISS_LAT: ${{ secrets.ISS_LAT }}
+          ISS_LON: ${{ secrets.ISS_LON }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ISS_TZ: ${{ vars.ISS_TZ }}
+          ISS_MINUTES_BEFORE: ${{ vars.ISS_MINUTES_BEFORE }}
+          ISS_VISIBLE_ONLY: ${{ vars.ISS_VISIBLE_ONLY }}
